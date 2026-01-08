@@ -97,18 +97,11 @@ def rule_based_control(self, step, system_state):
 - **异常检测**: 基于历史数据识别异常模式
 - **优化建议**: 提供具体的控制参数调整建议
 
-**提示工程设计**:
-```python
-def _build_analysis_prompt(self, analysis_type, data):
-    """构建专业的分析提示"""
-
-    base_context = f"""
-    你是数据中心液冷系统专家，负责分析以下系统运行数据：
-    - 时间窗口: 最近{len(data['temperatures'])}个时间步
-    - 系统配置: 5个机柜 + 1个冷却塔
-    - 控制目标: 温度控制(273-373K) + 能效优化
-    """
-```
+**LLM集成**:
+- **API**: 使用通义千问(Qwen) API进行智能分析
+- **模型**: qwen-turbo (默认)
+- **频率控制**: 支持智能分析间隔和速率限制
+- **提示工程**: 专业的中文分析提示模板
 
 ### 4. 可视化仪表盘 (Visualization Dashboard)
 
@@ -279,15 +272,12 @@ CMD ["streamlit", "run", "app.py", "--server.address", "0.0.0.0"]
 
 **Python依赖**:
 ```
-streamlit>=1.28.0
-plotly>=5.17.0
-openai>=1.0.0
 torch>=2.0.0
 gymnasium>=0.29.0
-pandas>=2.0.0
-numpy>=1.24.0
-scikit-learn>=1.3.0
-pyfmi>=2.11.0
+openai>=1.0.0
+streamlit>=1.28.0
+loguru>=0.7.0
+# 其他依赖通过conda安装以获得更好的兼容性
 ```
 
 **系统要求**:
@@ -421,11 +411,11 @@ pip install openai plotly streamlit
 
 #### 配置设置
 ```bash
-# 设置OpenAI API密钥
-export OPENAI_API_KEY="your-api-key-here"
+# 设置Qwen API密钥 (必需)
+export QWEN_API_KEY="your-qwen-api-key-here"
 
-# 可选：设置模型和参数
-export OPENAI_API_MODEL="gpt-4o-mini"
+# 可选：设置Qwen模型和参数
+export QWEN_MODEL="qwen-turbo"
 ```
 
 ### 2. 运行演示

@@ -1,6 +1,6 @@
 # 故障排除指南
 
-本文档提供了Sustain-LC LLM集成演示系统的常见问题诊断和解决方案。
+本文档提供了LLM-RL数据中心仿真监控系统的常见问题诊断和解决方案。
 
 ## 🔍 快速诊断检查表
 
@@ -23,19 +23,17 @@ ls -la LC_Frontier_5Cabinet_4_17_25.fmu
 #### 2. API密钥检查
 ```bash
 # 检查环境变量
-echo $OPENAI_API_KEY  # 应显示您的API密钥
+echo $QWEN_API_KEY  # 应显示您的Qwen API密钥
 
 # 测试API连接
 python -c "
-import openai
-openai.api_key = '$OPENAI_API_KEY'
+from llm_client import QwenClient
 try:
-    response = openai.ChatCompletion.create(
-        model='gpt-3.5-turbo',
-        messages=[{'role': 'user', 'content': 'Hello'}],
-        max_tokens=10
-    )
-    print('✅ OpenAI API连接正常')
+    client = QwenClient()
+    if client.test_connection():
+        print('✅ Qwen API连接正常')
+    else:
+        print('❌ API连接失败')
 except Exception as e:
     print('❌ API连接失败:', str(e))
 "

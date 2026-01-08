@@ -1,53 +1,66 @@
 # 配置参考
 
-本文档详细说明Sustain-LC LLM集成演示系统的所有配置选项和参数。
+本文档详细说明LLM-RL数据中心仿真监控系统的所有配置选项和参数。
 
 ## 📁 配置文件结构
 
 ### 主要配置文件
 
 ```
-LLM_Integrated/
-├── config/
-│   ├── default.yaml          # 默认配置
-│   ├── development.yaml      # 开发环境配置
-│   ├── production.yaml       # 生产环境配置
-│   └── custom.yaml          # 自定义配置 (可选)
-├── app.py                    # 主应用入口
-└── requirements.txt          # 依赖包列表
+DataCenterSimulationDashboard/
+├── .env                    # 环境变量配置文件 (必需)
+├── env.example            # 环境变量配置示例
+├── requirements.txt       # Python依赖包列表
+├── Dockerfile.dashboard   # Docker容器配置
+└── docker-compose.yml     # Docker编排配置
 ```
 
-### 配置加载优先级
+### 配置方式
 
-1. **环境变量** (最高优先级)
-2. **自定义配置文件** (`custom.yaml`)
-3. **环境特定配置** (`development.yaml`/`production.yaml`)
-4. **默认配置** (`default.yaml`) (最低优先级)
+1. **环境变量** (推荐用于生产环境)
+2. **.env文件** (推荐用于开发环境)
+3. **Docker环境变量** (用于容器化部署)
 
 ## ⚙️ 核心配置参数
 
-### 环境配置 (Environment)
+### LLM API 配置
 
-```yaml
-# config/default.yaml
-environment:
-  # Sustain-LC环境设置
-  env_name: "SmallFrontierModel"          # 环境名称
-  reward_version: 2                       # 奖励函数版本 (1, 2)
-  exogen_gen_v: 2                         # 外生变量生成器版本 (1, 2)
-  random_seed: 123                        # 随机种子 (0表示不设置)
+```bash
+# .env 文件配置
+# ========== LLM API 配置 ==========
+# Qwen API Key (必需) - 从阿里云 DashScope 获取
+QWEN_API_KEY=your_qwen_api_key_here
 
-  # FMU仿真设置
-  fmu_path: "LC_Frontier_5Cabinet_4_17_25.fmu"  # FMU文件路径
-  start_time: 0.0                         # 仿真开始时间 (秒)
-  stop_time: 86400.0                      # 仿真结束时间 (秒)
-  step_size: 15.0                         # 仿真步长 (秒)
+# 可选: Qwen API 端点 (默认 DashScope)
+QWEN_BASE_URL=https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
 
-  # 奖励函数设置
-  use_reward_shaping: "reward_shaping_v2"  # 奖励整形方法
-  reward_weights:                          # 奖励权重 (仅v2)
-    temperature_weight: 3.0
-    stability_weight: 1.0
+# 可选: Qwen 模型名称 (默认 qwen-turbo)
+QWEN_MODEL=qwen-turbo
+```
+
+### 应用配置
+
+```bash
+# ========== 应用配置 ==========
+# Streamlit 服务配置
+STREAMLIT_SERVER_PORT=8501
+STREAMLIT_SERVER_ADDRESS=0.0.0.0
+STREAMLIT_SERVER_HEADLESS=true
+
+# ========== Docker 配置 ==========
+# Docker 部署端口映射 (Docker 模式)
+DASHBOARD_PORT=8501
+
+# ========== Linux 原生部署配置 ==========
+# Python 虚拟环境路径 (默认: ~/llm_rl_env)
+VIRTUAL_ENV_PATH=~/llm_rl_env
+
+# FMU 仿真模式 (true=模拟模式, false=真实FMU模式)
+USE_SIMULATION_MODE=false
+
+# FMU 文件路径 (相对项目根目录)
+FMU_PATH=./LC_Frontier_5Cabinet_4_17_25.fmu
+```
 
   # 观察空间设置
   observation_normalization: true          # 是否归一化观察值

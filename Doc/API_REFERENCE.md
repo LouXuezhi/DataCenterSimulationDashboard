@@ -2,28 +2,30 @@
 
 ## 🔧 核心类和方法
 
-### LLMAnalyzer 类
+### QwenClient 类
 
-LLM分析引擎的核心类，负责系统状态分析和专家建议生成。
+Qwen LLM API客户端，负责系统状态分析和专家建议生成。
 
 #### 初始化方法
 
 ```python
-class LLMAnalyzer:
+class QwenClient:
     def __init__(self,
                  api_key: Optional[str] = None,
-                 model: str = "gpt-4o-mini",
-                 analysis_types: Optional[List[str]] = None,
-                 max_tokens: int = 800,
-                 temperature: float = 0.3):
+                 base_url: str = "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation",
+                 model: str = "qwen-turbo",
+                 timeout: int = 30,
+                 max_retries: int = 3,
+                 retry_delay: float = 1.0):
 ```
 
 **参数**:
-- `api_key`: OpenAI API密钥，默认从环境变量读取
-- `model`: 使用的LLM模型名称
-- `analysis_types`: 启用的分析类型列表
-- `max_tokens`: 最大token数限制
-- `temperature`: 生成温度参数
+- `api_key`: Qwen API密钥，默认从QWEN_API_KEY环境变量读取
+- `base_url`: API端点URL
+- `model`: 使用的Qwen模型名称
+- `timeout`: 请求超时时间(秒)
+- `max_retries`: 最大重试次数
+- `retry_delay`: 重试间隔时间(秒)
 
 #### 核心方法
 

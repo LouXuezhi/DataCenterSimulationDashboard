@@ -59,4 +59,4 @@ streamlit run demo_scripts/dashboard_app.py
 - **操作系统**: Linux/macOS/Windows (推荐 Ubuntu 20.04+)
 - **Tips**: 非Linux系统需要重新编译fmu仿真文件, 对PyFMI也需要重新编译
 
-**核心依赖**: PyTorch, Gymnasium, PyFMI, Streamlit, OpenAI
+**核心依赖**: PyTorch, Gymnasium, PyFMI, Streamlit, Qwen API

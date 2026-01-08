@@ -1,6 +1,6 @@
 # 使用示例
 
-本文档提供了Sustain-LC LLM集成演示系统的详细使用示例，从基础到高级的完整教程。
+本文档提供了LLM-RL数据中心仿真监控系统的详细使用示例，从基础到高级的完整教程。
 
 ## 📝 代码组织说明
 
@@ -20,12 +20,12 @@
 import os
 import time
 import numpy as np
-import openai
 from frontier_env import SmallFrontierModel
-from multiagent_ca_ppo import multiagent_ppo_dtde
+from llm_client import QwenClient
+from demo_scripts.dashboard_app import RLAgentManager
 
-# 配置OpenAI
-openai.api_key = os.environ.get("OPENAI_API_KEY")
+# 配置Qwen API
+qwen_client = QwenClient()
 
 # 初始化环境
 env = SmallFrontierModel(exogen_gen_v=2, use_reward_shaping='reward_shaping_v2')

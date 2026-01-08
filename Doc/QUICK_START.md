@@ -12,7 +12,7 @@ conda env create -f environment.yml
 conda activate sustain-lc
 
 # 3. 设置API密钥
-export OPENAI_API_KEY="your-openai-api-key-here"
+export QWEN_API_KEY="your-qwen-api-key-here"
 ```
 
 ### 步骤2：运行基础演示 (3分钟)
@@ -21,7 +21,7 @@ export OPENAI_API_KEY="your-openai-api-key-here"
 # 创建演示脚本 demo.py
 from frontier_env import SmallFrontierModel
 import numpy as np
-import openai
+from llm_client import QwenClient
 
 # 初始化环境
 env = SmallFrontierModel(exogen_gen_v=2, use_reward_shaping='reward_shaping_v2')
@@ -37,14 +37,14 @@ def simple_control(obs):
 
 # LLM分析函数
 def analyze_system(obs, step):
-    prompt = f"分析数据中心状态：第{step}步，机柜温度约{np.mean([obs[f'cdu-cabinet-{i}'][0] for i in range(1,6)])-273.15:.1f}°C，请给出简短建议。"
     try:
-        response = openai.ChatCompletion.create(
-            model="gpt-3.5-turbo",
-            messages=[{"role": "user", "content": prompt}],
-            max_tokens=100
-        )
-        return response['choices'][0]['message']['content']
+        llm_client = QwenClient()
+        data = {
+            'temperatures': [np.mean([obs[f'cdu-cabinet-{i}'][0] for i in range(1,6)])-273.15],
+            'powers': [1000],  # 示例功率数据
+            'step': step
+        }
+        return llm_client.quick_system_check(data)
     except:
         return "LLM分析失败"
 
@@ -153,16 +153,16 @@ ls -la LC_Frontier_5Cabinet_4_17_25.fmu
 # 确保FMU文件存在于项目根目录
 ```
 
-**问题**: `OpenAI API 认证失败`
+**问题**: `Qwen API 认证失败`
 ```bash
 # 重新设置API密钥
-export OPENAI_API_KEY="sk-your-correct-key-here"
+export QWEN_API_KEY="your-correct-qwen-key-here"
 
 # 测试连接
 python -c "
-import openai
-openai.api_key='$OPENAI_API_KEY'
-print('API密钥有效')
+from llm_client import QwenClient
+client = QwenClient()
+print('API密钥有效' if client.test_connection() else 'API密钥无效')
 "
 ```
 

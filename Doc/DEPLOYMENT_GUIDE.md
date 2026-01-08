@@ -1,6 +1,6 @@
 # 部署指南
 
-本文档提供Sustain-LC LLM集成演示系统的完整部署指南，包括多种部署方式和环境配置。
+本文档提供LLM-RL数据中心仿真监控系统的完整部署指南，包括多种部署方式和环境配置。
 
 ## 📋 前置要求
 
@@ -21,16 +21,15 @@
 
 #### 核心依赖
 ```bash
-# Python包
+# Python包 (根据requirements.txt)
 pip install torch>=2.0.0
 pip install gymnasium>=0.29.0
-pip install pyfmi>=2.11.0
 pip install openai>=1.0.0
-pip install plotly>=5.17.0
 pip install streamlit>=1.28.0
-pip install pandas>=2.0.0
-pip install numpy>=1.24.0
-pip install scikit-learn>=1.3.0
+pip install loguru>=0.7.0
+
+# 其他依赖通过conda安装以获得更好的兼容性
+# conda install -c conda-forge pyfmi plotly pandas numpy scikit-learn
 ```
 
 #### 可选依赖
