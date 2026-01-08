@@ -1,0 +1,33 @@
+# ============================================
+# Matplotlib 配置 - Linux 无GUI环境
+# ============================================
+# 用于在 Ubuntu Linux 无GUI环境下正确显示图表
+
+# 后端设置
+backend: Agg
+
+# 字体设置
+font.family: sans-serif
+font.sans-serif: WenQuanYi Micro Hei, WenQuanYi Zen Hei, SimHei, Microsoft YaHei, DejaVu Sans, Arial, Helvetica, sans-serif
+axes.unicode_minus: False
+
+# 图像设置
+figure.dpi: 100
+figure.figsize: 8, 6
+savefig.dpi: 150
+savefig.format: png
+
+# 交互设置 (禁用以避免GUI依赖)
+interactive: False
+
+# 颜色和样式
+axes.grid: True
+grid.alpha: 0.3
+
+# 文本设置
+text.usetex: False
+mathtext.fontset: dejavusans
+
+# 性能优化
+path.simplify: True
+path.simplify_threshold: 0.5

@@ -1,0 +1,33 @@
+services:
+  dashboard:
+    # Enable BuildKit for better caching
+    # DOCKER_BUILDKIT=1 docker-compose build
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    ports:
+      - "${DASHBOARD_PORT:-8501}:8501"
+    environment:
+      - QWEN_API_KEY=${QWEN_API_KEY}
+      - PYTHONPATH=/app
+      - DASHBOARD_PORT=${DASHBOARD_PORT:-8501}
+    volumes:
+      - ./logs:/app/logs
+      - ./demo_scripts:/app/demo_scripts
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - dashboard-network
+
+networks:
+  dashboard-network:
+    driver: bridge
+
+volumes:
+  logs:
+    driver: local
